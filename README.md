@@ -1,364 +1,155 @@
 # 🧠 Deep Learning Practical Exam – Set B
 
 <p align="center">
-  <img src="assets/deep-learning-banner.png" alt="Deep Learning Practical Exam Banner" width="100%">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Deep%20Learning-TensorFlow-orange?style=for-the-badge&logo=tensorflow&logoColor=white">
+  <img src="https://img.shields.io/badge/Computer%20Vision-OpenCV-green?style=for-the-badge&logo=opencv&logoColor=white">
+  <img src="https://img.shields.io/badge/NLP-Transformers-purple?style=for-the-badge">
 </p>
 
-* * *
+<p align="center">
+  <b>ANN | OpenCV | CNN | LSTM | Transformers</b>
+</p>
+
+---
 
 ## 📄 Problem Statement
 
-The objective of this practical examination is to implement and understand different Deep Learning techniques through hands-on experiments.
+This project demonstrates the practical implementation of Deep Learning techniques using Python. It covers neural network classification, computer vision, image classification, sentiment analysis, and transformer-based NLP.
 
-This project covers Artificial Neural Networks (ANN), image processing using OpenCV, Convolutional Neural Networks (CNN), Recurrent Neural Networks (RNN/LSTM), and Transformer-based Natural Language Processing (NLP).
+The objective is to understand the complete workflow of Deep Learning, including data preprocessing, model architecture, training, evaluation, visualization, and performance comparison.
 
-The work includes data preprocessing, model building, training, evaluation, visualization, and performance comparison.
-
-* * *
+---
 
 ## 📂 Project Files
 
-📄 File | 📌 Description
---- | ---
-📓 `DeepLearning_Practical_Exam_SetB.ipynb` | Main notebook containing all practical tasks
-🖼️ `data/opencv_images/` | Images used for OpenCV operations
-📊 `outputs/plots/` | Training graphs and evaluation visualizations
-🧠 `outputs/models/` | Saved ANN, CNN and LSTM models
-🖼️ `outputs/opencv/` | Processed images and OpenCV outputs
-📈 `outputs/model_comparison.csv` | Model performance comparison
-📘 `summary_report.md` | Overall project report
-📦 `requirements.txt` | Python dependencies
-🖼️ `assets/` | README banner and project visuals
+| File / Folder | Description |
+|---|---|
+| `DeepLearning_Practical_Exam_SetB.ipynb` | Complete practical notebook |
+| `data/opencv_images/` | Input images for OpenCV |
+| `outputs/plots/` | Model graphs and evaluation plots |
+| `outputs/models/` | Trained model files |
+| `outputs/opencv/` | Processed image results |
+| `outputs/model_comparison.csv` | Model comparison |
+| `summary_report.md` | Project summary |
+| `requirements.txt` | Dependencies |
 
-* * *
+---
 
 ## 🛠 Tools Used
 
-- Python
-- TensorFlow & Keras
-- Scikit-learn
-- OpenCV
-- Hugging Face Transformers
-- NumPy & Pandas
-- Matplotlib & Seaborn
-- Jupyter Notebook
-
-* * *
-
-## 🎬 Project Demo
-
-The project demonstrates five major Deep Learning implementations and a final model comparison.
-
-*Add actual project output screenshots here.*
-
-* * *
-
-## 🧬 Step 1: Artificial Neural Network (ANN) – Breast Cancer Classification
-
-### 1.1 Load & Understand Dataset
-
-    from sklearn.datasets import load_breast_cancer
-
-    cancer = load_breast_cancer(as_frame=True)
-    df = cancer.frame
-
-    print(df.shape)
-
-> 🎯 Insight: The dataset contains 569 samples and 30 input features, along with the target column.
-
-### 1.2 Data Preprocessing
-
-    X = df.drop(columns=['target'])
-    y = df['target']
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
-
-> 🎯 Insight: Stratified splitting maintains the class distribution in training and testing data.
-
-### 1.3 Feature Scaling
-
-    scaler = StandardScaler()
-
-    X_train = scaler.fit_transform(X_train)
-    X_test = scaler.transform(X_test)
-
-> 🎯 Insight: StandardScaler brings features to a comparable scale and helps neural networks train effectively.
-
-### 1.4 ANN Model Architecture
-
-    model = Sequential([
-        Input(shape=(30,)),
-        Dense(32, activation='relu'),
-        Dropout(0.3),
-        Dense(16, activation='relu'),
-        Dense(1, activation='sigmoid')
-    ])
-
-> 🎯 Insight: ReLU learns patterns in hidden layers, while Sigmoid produces a binary classification output.
-
-### 1.5 Model Evaluation
-
-| Metric | Result |
-|---|---:|
-| Test Accuracy | 96.49% |
-| True Negative | 41 |
-| False Positive | 1 |
-| False Negative | 3 |
-| True Positive | 69 |
-
-> 🎯 Insight: The ANN achieved 96.49% test accuracy on the breast cancer test dataset.
-
-* * *
-
-## 🔧 Step 2: Computer Vision using OpenCV
-
-### 2.1 Load Images
-
-    image = cv2.imread(image_path)
-    rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-> 🎯 Insight: OpenCV loads images in BGR format, while RGB is commonly used for displaying images with Matplotlib.
-
-### 2.2 Resize & Grayscale Conversion
-
-    resized = cv2.resize(image, (200, 200))
-    gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
-
-> 🎯 Insight: Resizing standardizes image dimensions, and grayscale conversion simplifies image processing.
-
-### 2.3 Noise Removal & Thresholding
-
-    blurred = cv2.medianBlur(gray, 5)
-
-    _, threshold = cv2.threshold(
-        blurred, 0, 255,
-        cv2.THRESH_BINARY + cv2.THRESH_OTSU
-    )
-
-> 🎯 Insight: Median Blur reduces noise, while Otsu Thresholding automatically selects a threshold value.
-
-### 2.4 Contour Detection
-
-    contours, hierarchy = cv2.findContours(
-        threshold,
-        cv2.RETR_EXTERNAL,
-        cv2.CHAIN_APPROX_SIMPLE
-    )
-
-> 🎯 Insight: Contours help identify object boundaries in processed images.
-
-### 2.5 Image Transformation
-
-    flipped = cv2.flip(image, 1)
-
-    rotated = cv2.warpAffine(
-        image, rotation_matrix, (width, height)
-    )
-
-> 🎯 Insight: Image flipping and rotation are useful image transformation operations.
-
-### 2.6 Generated Visualizations
-
-- Original Images
-- Contour Detection
-- Apple Color Histogram
-- Image Flip and Rotation
-- Final 5 × 5 Processing Grid
-
-> 🎯 Insight: OpenCV provides multiple techniques to analyze, transform, and process images.
-
-* * *
-
-## 📐 Step 3: Convolutional Neural Network (CNN) – Fashion MNIST
-
-### 3.1 Load Dataset
-
-    from tensorflow.keras.datasets import fashion_mnist
-
-    (X_train, y_train), (X_test, y_test) = fashion_mnist.load_data()
-
-> 🎯 Insight: Fashion MNIST contains 10 categories of clothing and footwear images.
-
-### 3.2 Data Preprocessing
-
-    X_train = X_train / 255.0
-    X_test = X_test / 255.0
-
-    X_train = X_train.reshape(-1, 28, 28, 1)
-    X_test = X_test.reshape(-1, 28, 28, 1)
-
-> 🎯 Insight: Normalization scales pixel values between 0 and 1. Reshaping prepares images for CNN input.
-
-### 3.3 CNN Architecture
-
-    model = Sequential([
-        Conv2D(32, (3,3), activation='relu',
-               input_shape=(28,28,1)),
-        MaxPooling2D((2,2)),
-        Conv2D(64, (3,3), activation='relu'),
-        MaxPooling2D((2,2)),
-        Flatten(),
-        Dense(128, activation='relu'),
-        Dropout(0.3),
-        Dense(10, activation='softmax')
-    ])
-
-> 🎯 Insight: Convolution layers extract image features, while pooling reduces spatial dimensions.
-
-### 3.4 Model Training
-
-    history = model.fit(
-        X_train, y_train,
-        epochs=8,
-        batch_size=64,
-        validation_split=0.2
-    )
-
-> 🎯 Insight: The model learns patterns from fashion images over multiple training epochs.
-
-### 3.5 Model Evaluation
-
-| Metric | Result |
-|---|---:|
-| Training Images | 20,000 |
-| Testing Images | 4,000 |
-| Test Accuracy | 88.40% |
-| Epochs | 8 |
-| Batch Size | 64 |
-
-> 🎯 Insight: CNN achieved 88.40% test accuracy on the selected Fashion MNIST test samples.
-
-* * *
-
-## 🔵 Step 4: RNN / LSTM – IMDB Sentiment Analysis
-
-### 4.1 Load Dataset
-
-    from tensorflow.keras.datasets import imdb
-
-    (X_train, y_train), (X_test, y_test) = imdb.load_data(
-        num_words=10000
-    )
-
-> 🎯 Insight: IMDB contains movie reviews represented as sequences of integer word IDs.
-
-### 4.2 Sequence Padding
-
-    X_train = pad_sequences(X_train, maxlen=100)
-    X_test = pad_sequences(X_test, maxlen=100)
-
-> 🎯 Insight: Padding makes all review sequences the same length so they can be processed in batches.
-
-### 4.3 LSTM Model Architecture
-
-    model = Sequential([
-        Embedding(10000, 32),
-        LSTM(32),
-        Dense(1, activation='sigmoid')
-    ])
-
-> 🎯 Insight: The Embedding layer converts word IDs into vectors, and LSTM learns information from the sequence.
-
-### 4.4 Model Training
-
-    model.compile(
-        optimizer='adam',
-        loss='binary_crossentropy',
-        metrics=['accuracy']
-    )
-
-    history = model.fit(
-        X_train, y_train,
-        epochs=5,
-        batch_size=64
-    )
-
-> 🎯 Insight: Binary cross-entropy is used because the task predicts positive or negative sentiment.
-
-### 4.5 Model Evaluation
-
-| Metric | Result |
-|---|---:|
-| Training Samples | 10,000 |
-| Testing Samples | 5,000 |
-| Vocabulary Size | 10,000 |
-| Maximum Sequence Length | 100 |
-| Test Accuracy | 79.96% |
-
-> 🎯 Insight: LSTM learns sequential information from movie reviews to predict sentiment.
-
-* * *
-
-## 🤖 Step 5: Transformer-Based NLP
-
-### 5.1 Tokenization
-
-    from transformers import AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(
-        "distilbert-base-uncased"
-    )
-
-    tokens = tokenizer(
-        "This product is amazing!",
-        return_tensors="pt"
-    )
-
-> 🎯 Insight: Tokenization converts text into tokens and numerical representations that transformer models can understand.
-
-### 5.2 Sentiment Analysis
-
-    sentiment_model = pipeline(
-        "sentiment-analysis",
-        model="cardiffnlp/twitter-roberta-base-sentiment-latest"
-    )
-
-    result = sentiment_model(
-        "The product quality is excellent!"
-    )
-
-> 🎯 Insight: The transformer predicts sentiment using contextual information from the input text.
-
-### 5.3 Named Entity Recognition (NER)
-
-    ner_model = pipeline(
-        "ner",
-        model="dslim/bert-base-NER",
-        aggregation_strategy="simple"
-    )
-
-    entities = ner_model(
-        "Google was founded by Larry Page and Sergey Brin."
-    )
-
-> 🎯 Insight: NER identifies important entities such as people, organizations, and locations.
-
-### 5.4 Custom E-commerce Review Analysis
-
-The project tests 20 custom e-commerce reviews using a transformer sentiment model.
-
-- Positive Reviews
-- Negative Reviews
-- Neutral Reviews
-- Confidence Score Analysis
-
-> 🎯 Insight: Transformer models can analyze customer opinions and identify sentiment in natural language.
-
-### 5.5 Transformer Model Summary
-
-| Task | Model |
+| Tool | Purpose |
 |---|---|
-| Tokenization | DistilBERT Tokenizer |
-| Sentiment Analysis | Twitter-RoBERTa |
-| Named Entity Recognition | BERT Base NER |
+| Python | Programming |
+| TensorFlow & Keras | Deep Learning |
+| Scikit-learn | Data preprocessing and evaluation |
+| OpenCV | Image processing |
+| Hugging Face Transformers | NLP |
+| NumPy & Pandas | Data handling |
+| Matplotlib & Seaborn | Visualization |
+| Jupyter Notebook | Development |
 
-* * *
+---
 
-## 📈 Step 6: Model Comparison & Overall Analysis
+## 🎬 Project Demo & Visual Results
 
-### 6.1 Model Performance Comparison
+### 🧬 Step 1 – ANN: Breast Cancer Classification
+
+**Dataset:** Breast Cancer Wisconsin  
+**Test Accuracy:** 96.49%
+
+<p align="center">
+  <img src="outputs/plots/ann_class_distribution.png" width="48%">
+  <img src="outputs/plots/ann_training_history.png" width="48%">
+</p>
+
+**Model Evaluation:** Confusion Matrix
+
+```text
+[[41  1]
+ [ 3 69]]
+```
+
+🎯 **Insight:** ANN achieved 96.49% test accuracy on the breast cancer dataset.
+
+---
+
+### 🔧 Step 2 – OpenCV: Image Processing
+
+**Images:** Apple, Banana, Car, Dog and Flower
+
+<p align="center">
+  <img src="outputs/opencv/all_original_images.png" width="48%">
+  <img src="outputs/opencv/contour_images.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="outputs/opencv/apple_color_histogram.png" width="48%">
+  <img src="outputs/opencv/flip_rotation.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="outputs/opencv/final_5x5_processing_grid.png" width="80%">
+</p>
+
+🎯 **Insight:** Image resizing, grayscale conversion, filtering, thresholding, contours, histogram analysis and transformations were implemented using OpenCV.
+
+---
+
+### 📐 Step 3 – CNN: Fashion MNIST Classification
+
+**Training Images:** 20,000  
+**Testing Images:** 4,000  
+**Test Accuracy:** 88.40%
+
+<p align="center">
+  <img src="outputs/plots/cnn_fashion_samples.png" width="48%">
+  <img src="outputs/plots/cnn_training_history.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="outputs/plots/cnn_confusion_matrix.png" width="48%">
+  <img src="outputs/plots/cnn_test_predictions.png" width="48%">
+</p>
+
+🎯 **Insight:** CNN learns visual features through convolution and pooling layers to classify 10 fashion categories.
+
+---
+
+### 🔵 Step 4 – LSTM: IMDB Sentiment Analysis
+
+**Training Samples:** 10,000  
+**Testing Samples:** 5,000  
+**Test Accuracy:** 79.96%
+
+<p align="center">
+  <img src="outputs/plots/rnn_review_length_distribution.png" width="48%">
+  <img src="outputs/plots/rnn_training_history.png" width="48%">
+</p>
+
+<p align="center">
+  <img src="outputs/plots/rnn_confusion_matrix.png" width="65%">
+</p>
+
+🎯 **Insight:** LSTM processes sequential review data and learns contextual patterns for positive and negative sentiment classification.
+
+---
+
+### 🤖 Step 5 – Transformers: NLP
+
+**Sentiment Analysis:** Twitter-RoBERTa  
+**Tokenization:** DistilBERT  
+**NER:** BERT Base NER
+
+<p align="center">
+  <img src="outputs/plots/transformer_sentiment_confidence.png" width="75%">
+</p>
+
+🎯 **Insight:** Transformer models use contextual representations to perform sentiment analysis and named entity recognition.
+
+---
+
+## 📊 Model Performance Comparison
 
 | Model | Dataset | Test Accuracy |
 |---|---|---:|
@@ -367,57 +158,84 @@ The project tests 20 custom e-commerce reviews using a transformer sentiment mod
 | LSTM | IMDB Reviews | 79.96% |
 | Transformer | Custom Reviews | 100% on 16 positive/negative samples |
 
-*Transformer accuracy is based on the evaluated positive/negative subset of the custom review sample. It is not directly comparable with the ANN, CNN, and LSTM test accuracies.*
+*Transformer sample accuracy is not directly comparable with the other models' test accuracies.*
 
-> 🎯 Insight: Different Deep Learning architectures are designed for different types of data. ANN handles tabular data, CNN handles images, LSTM handles sequences, and Transformers handle contextual language tasks.
+---
 
-### 6.2 Overall Learning Outcomes
+## 🔄 Project Workflow
 
-- Implemented ANN classification.
-- Performed image processing using OpenCV.
-- Built a CNN for image classification.
-- Implemented LSTM for sentiment analysis.
-- Explored Transformer-based NLP.
-- Evaluated and compared model performance.
+```text
+Dataset Collection
+       ↓
+Data Preprocessing
+       ↓
+Model Building
+       ↓
+Model Training
+       ↓
+Model Evaluation
+       ↓
+Visualization
+       ↓
+Performance Comparison
+       ↓
+Final Report
+```
 
-* * *
-
-## 📂 Project Workflow
-
-    Dataset Loading       → Data collection and exploration
-    Preprocessing         → Cleaning, scaling and transformation
-    ANN                   → Breast Cancer Classification
-    OpenCV                → Image Processing and Contours
-    CNN                   → Fashion MNIST Classification
-    LSTM                  → IMDB Sentiment Analysis
-    Transformers          → Sentiment Analysis and NER
-    Comparison            → Model Evaluation and Analysis
-    Final Report          → Summary and Learning Outcomes
-
-* * *
+---
 
 ## ⚙️ Installation & Setup
 
-    pip install -r requirements.txt
+```bash
+git clone https://github.com/dhorajiyamisri/deep-learning-practical-exam-set-b.git
 
-    jupyter notebook DeepLearning_Practical_Exam_SetB.ipynb
+cd deep-learning-practical-exam-set-b
 
-📌 Open the notebook and execute the cells in the correct order.
+python -m venv .venv
 
-* * *
+.venv\Scripts\activate
 
-## ✅ Next Steps
+pip install -r requirements.txt
 
-- Improve model performance through hyperparameter tuning.
-- Experiment with additional CNN architectures.
-- Compare RNN, GRU, and LSTM models.
-- Fine-tune transformer models on larger datasets.
-- Develop an interactive Deep Learning application.
+jupyter notebook
+```
 
-* * *
+Open `DeepLearning_Practical_Exam_SetB.ipynb` and execute the notebook cells in order.
 
-## 🙏 Thank You
+---
 
-Thank you for exploring this Deep Learning Practical Exam project!
+## 🎯 Key Learning Outcomes
 
-If you found this project useful, consider giving the repository a ⭐ Star.
+- Artificial Neural Network classification
+- Image processing using OpenCV
+- CNN-based image classification
+- LSTM-based sentiment analysis
+- Transformer-based NLP
+- Model evaluation and visualization
+- Deep Learning model comparison
+
+---
+
+## 🚀 Future Improvements
+
+- Hyperparameter tuning
+- Experiment with advanced CNN architectures
+- Compare RNN, GRU and LSTM
+- Fine-tune transformer models
+- Develop an interactive application
+
+---
+
+## 👩‍💻 Author
+
+**Misari Dhorajiya**
+
+AI & ML with Data Science Student
+
+[GitHub Profile](https://github.com/dhorajiyamisri)
+
+---
+
+<p align="center">
+  <b>⭐ Thank You for Visiting My Project! ⭐</b>
+</p>
