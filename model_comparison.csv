@@ -1,0 +1,6 @@
+Task,Dataset Size,Main Technique,Evaluation Result
+ANN - Breast Cancer,569 samples,Artificial Neural Network,Accuracy: 96.49%
+OpenCV - Image Processing,5 images,Image Processing,Image Processing Completed
+CNN - Fashion MNIST,"20,000 Train / 4,000 Test",Convolutional Neural Network,Accuracy: 88.40%
+RNN/LSTM - IMDB,"10,000 Train / 5,000 Test",Long Short-Term Memory,Accuracy: 79.96%
+Transformers - NLP,20 Reviews + 5 NER Sentences,RoBERTa and BERT,16/16 Clear Reviews Correct
