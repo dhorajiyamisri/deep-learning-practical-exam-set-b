@@ -1,6 +1,10 @@
 # 🧠 Deep Learning Practical Exam – Set B
 
 <p align="center">
+  <img src="assets/deep-learning-banner.png" width="100%">
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python&logoColor=white">
   <img src="https://img.shields.io/badge/Deep%20Learning-TensorFlow-orange?style=for-the-badge&logo=tensorflow&logoColor=white">
   <img src="https://img.shields.io/badge/Computer%20Vision-OpenCV-green?style=for-the-badge&logo=opencv&logoColor=white">
