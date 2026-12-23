@@ -1,7 +1,7 @@
 # 🧠 Deep Learning Practical Exam – Set B
 
 <p align="center">
-  <img src="assets/deep-learning-banner.png" width="100%">
+  <img src="assets/deep-learning-banner.png" width="90%">
 </p>
 
 <p align="center">
