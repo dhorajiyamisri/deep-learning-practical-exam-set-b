@@ -57,6 +57,12 @@ The objective is to understand the complete workflow of Deep Learning, including
 
 ## 🎬 Project Demo & Visual Results
 
+<p align="center">
+  <img src="assets/deep learning.png"
+       alt="deep learning"
+       width="100%">
+</p>
+
 ### 🧬 Step 1 – ANN: Breast Cancer Classification
 
 **Dataset:** Breast Cancer Wisconsin  
